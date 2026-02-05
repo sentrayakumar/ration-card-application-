@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Citizen Login - G-E-Portal</title>
+    <style>
+        /* --- General Reset (Consistent across all pages) --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Variables */
+        :root {
+            --primary-blue: #3b427a;
+            --primary-blue-hover: #2e335b;
+            --white: #ffffff;
+            --input-bg: #fcfcfc;
+            --input-border: #e0e0e0;
+        }
+
+        /* --- Navbar --- */
+        header {
+            background-color: var(--white);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+            color: #4a5073;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background-color: #000;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            margin-right: 5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        .login-btn-nav {
+            background-color: var(--primary-blue);
+            color: var(--white) !important;
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        /* --- Login Form Section --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 450px; /* Slightly narrower than registration form */
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600; /* Slightly bolder for login labels */
+            color: #1a1a1a;
+            font-size: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--input-border);
+            background-color: var(--white);
+            border-radius: 6px;
+            font-size: 14px;
+            color: #555;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .form-control::placeholder {
+            color: #999;
+        }
+
+        /* Forgot Password Link */
+        .forgot-password {
+            display: block;
+            text-align: right;
+            margin-top: -15px; /* Pull it closer to password field */
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: #5d7093; /* Muted blue link color */
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            color: var(--primary-blue);
+        }
+
+        /* Login Button */
+        .btn-login {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(59, 66, 122, 0.2);
+            transition: background 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: var(--primary-blue-hover);
+        }
+
+        /* New User Link */
+        .register-link-container {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 15px;
+            color: #666;
+        }
+
+        .register-link-container a {
+            color: #5d7093;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .register-link-container a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-blue);
+            color: #ccc;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 13px;
+            margin-top: auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            color: #aaa;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">G-E-PORTAL</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-btn-nav">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        
+        <h1 class="page-title">Citizen Login</h1>
+
+        <div class="form-container">
+            <form action="#" method="POST">
+                
+                <div class="form-group">
+                    <label for="username">Mobile Number/User ID</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter your mobile number or user ID">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password/OTP</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter your password or OTP">
+                </div>
+
+                <a href="forgot-password.html" class="forgot-password">Forgot password?</a>
+
+                <button type="submit" class="btn-login">Login</button>
+
+                <div class="register-link-container">
+                    New user? <a href="register.html">Register</a>
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="terms.html">Terms of Service</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="accessibility.html">Accessibility</a>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Ration Card Services. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ration Card Services Portal</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Variables */
+        :root {
+            --primary-blue: #3b427a;
+            --primary-blue-hover: #2e335b;
+            --text-dark: #1a1a1a;
+            --text-gray: #4a4a4a;
+            --white: #ffffff;
+            --light-btn-bg: #e2e8f0;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--white);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+            color: #4a5073;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            background-color: #000;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+            margin-right: 5px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 16px;
+        }
+
+        /* Login Button Style */
+        .login-btn {
+            background-color: var(--primary-blue);
+            color: var(--white) !important; /* Force white text */
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .login-btn:hover {
+            background-color: var(--primary-blue-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            /* Demo Image Added Below */
+            background-image: url('./Depth\ 6\,\ Frame\ 8.jpg'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4); /* Slightly darker overlay for better text visibility */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: 400;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Button Styles (Applied to Anchor tags) */
+        .btn {
+            display: inline-block; /* Makes link behave like a box */
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-decoration: none; /* Removes underline */
+            font-size: 16px;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-blue-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--light-btn-bg);
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 20px;
+        }
+
+        .content-text {
+            color: var(--text-gray);
+            margin-bottom: 40px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .cta-container {
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: #ccc;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">G-E-PORTAL</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Ration Card Services Portal</h1>
+            <p>Apply, track, and manage your ration card online.</p>
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary">Apply for New Ration Card</a>
+                <a href="application status.html" class="btn btn-secondary">Check Application Status</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <h2 class="section-title">Eligibility and Required Documents</h2>
+        <p class="content-text">
+            To be eligible for a ration card, applicants must be residents of the state and not possess any existing ration card. Required documents typically include proof of residence (e.g., Aadhaar card, voter ID), proof of identity (e.g., PAN card, passport), and a recent passport-sized photograph. Specific requirements may vary, so please refer to the detailed guidelines for your region.
+        </p>
+
+        <h2 class="section-title">Contact Us</h2>
+        <p class="content-text">
+            For any queries or assistance, please contact our helpline at 1800-123-4567 or email us at support@rationcard.gov.in.
+        </p>
+
+        <div class="cta-container">
+            <a href="register.html" class="btn btn-primary" style="padding: 12px 30px;">Apply for New Ration Card</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="terms.html">Terms of Service</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="accessibility.html">Accessibility</a>
+        </div>
+        <div class="copyright">
+            &copy; 2024 Ration Card Services. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
